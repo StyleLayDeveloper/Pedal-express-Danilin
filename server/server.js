@@ -1,6 +1,8 @@
 const express = require("express");
 const path = require("node:path");
 const bikes = require("./bikes");
+const { loadRentals, saveRentals } = require("./storage");
+const { validateRental, isBikeAvailable, calculateTotalPrice } = require("./rules");
 
 require("dotenv").config();
 
@@ -30,6 +32,44 @@ server.get("/bikes/:id", (request, response) => {
   }
 
   return response.status(200).json(bike);
+});
+
+server.get("/rentals", (request, response) => {
+  response.status(200).json(loadRentals());
+});
+
+server.post("/rentals", (request, response) => {
+  const data = request.body ?? {};
+  const { bike, message } = validateRental(data);
+
+  if (message) {
+    return response.status(400).json({ message });
+  }
+
+  const rentals = loadRentals();
+
+  if (!isBikeAvailable(bike, rentals)) {
+    return response.status(409).json({ message: "Велосипед уже занят" });
+  }
+
+  const isWeekend = data.isWeekend === true;
+  const needsHelmet = data.needsHelmet === true;
+
+  const rental = {
+    id: rentals.length + 1,
+    customerName: data.customerName.trim(),
+    bikeId: bike.id,
+    bikeName: bike.name,
+    hourCount: data.hourCount,
+    isWeekend,
+    needsHelmet,
+    totalPrice: calculateTotalPrice(bike.pricePerHour, data.hourCount, isWeekend, needsHelmet),
+  };
+
+  rentals.push(rental);
+  saveRentals(rentals);
+
+  return response.status(201).json(rental);
 });
 
 server.listen(port, () => {
