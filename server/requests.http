@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:3000
+
+### 1. Ольга — 201, цена 405 ₽
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"Ольга","bikeId":1,"hourCount":3,"isWeekend":false,"needsHelmet":false}
+
+### 2. Повтор заявки Ольги — 409, велосипед уже занят
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"Ольга","bikeId":1,"hourCount":3,"isWeekend":false,"needsHelmet":false}
+
+### 3. Денис — 201, цена 1150 ₽
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"Денис","bikeId":3,"hourCount":5,"isWeekend":true,"needsHelmet":true}
+
+### 4. Пустое имя — 400
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"","bikeId":1,"hourCount":3,"isWeekend":false,"needsHelmet":false}
+
+### 5. Часы строкой — 400
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"Ольга","bikeId":1,"hourCount":"3","isWeekend":false,"needsHelmet":false}
+
+### 6. Велосипед 99 — 400
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"Ольга","bikeId":99,"hourCount":3,"isWeekend":false,"needsHelmet":false}
+
+### 7. Только горные велосипеды — 200, Trail и Pro
+GET {{baseUrl}}/bikes?type=mountain
+
+### 8. Список заявок — 200, Ольга и Денис
+GET {{baseUrl}}/rentals
+
+### 9. Список заявок после перезапуска — 200, те же две заявки
+GET {{baseUrl}}/rentals
+
+### 10. Неизвестный адрес — 404
+GET {{baseUrl}}/unknown
