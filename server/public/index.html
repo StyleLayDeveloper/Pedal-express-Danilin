@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Педаль: прокат велосипедов в парке</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <h1 class="logo">Прокат «Педаль»</h1>
+    <nav class="menu">
+      <ul class="menu-list">
+        <li><a class="menu-link" href="#bikes">Велосипеды</a></li>
+        <li><a class="menu-link" href="#rates">Тарифы</a></li>
+        <li><a class="menu-link" href="#booking">Бронирование</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <section class="section" id="bikes">
+      <h2 class="section-title">Велосипеды</h2>
+      <p class="section-text">Выбирайте велосипед, смотрите цену за час и оставляйте заявку внизу страницы.</p>
+
+      <div class="cards">
+
+        <article class="card">
+          <img class="card-img" src="images/city.svg" alt="Городской велосипед Classic" width="300" height="180">
+          <h3 class="card-title">Городской Classic</h3>
+          <p class="card-type">Тип: городской</p>
+          <p class="card-price"><strong class="price">150 ₽</strong> в час</p>
+          <p class="status status-free">Сейчас: свободен</p>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/city.svg" alt="Городской велосипед Comfort" width="300" height="180">
+          <h3 class="card-title">Городской Comfort</h3>
+          <p class="card-type">Тип: городской</p>
+          <p class="card-price"><strong class="price">200 ₽</strong> в час</p>
+          <p class="status status-busy">Сейчас: занят</p>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/mountain.svg" alt="Горный велосипед Trail" width="300" height="180">
+          <h3 class="card-title">Горный Trail <span class="hit">хит проката</span></h3>
+          <p class="card-type">Тип: горный</p>
+          <p class="card-price"><strong class="price">250 ₽</strong> в час</p>
+          <p class="status status-free">Сейчас: свободен</p>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/mountain.svg" alt="Горный велосипед Pro" width="300" height="180">
+          <h3 class="card-title">Горный Pro</h3>
+          <p class="card-type">Тип: горный</p>
+          <p class="card-price"><strong class="price">350 ₽</strong> в час</p>
+          <p class="status status-free">Сейчас: свободен</p>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/kids.svg" alt="Детский велосипед Junior" width="300" height="180">
+          <h3 class="card-title">Детский Junior</h3>
+          <p class="card-type">Тип: детский</p>
+          <p class="card-price"><strong class="price">100 ₽</strong> в час</p>
+          <p class="status status-busy">Сейчас: занят</p>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/kids.svg" alt="Детский велосипед Mini" width="300" height="180">
+          <h3 class="card-title">Детский Mini</h3>
+          <p class="card-type">Тип: детский</p>
+          <p class="card-price"><strong class="price">80 ₽</strong> в час</p>
+          <p class="status status-free">Сейчас: свободен</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="rates">
+      <h2 class="section-title">Тарифы</h2>
+      <ul class="rules">
+        <li>Прокат от 1 до 8 часов, только целое число часов.</li>
+        <li>1 час: без скидки. 2-3 часа: скидка 10%. От 4 часов: скидка 20%.</li>
+        <li>В субботу и воскресенье к стоимости проката добавляется 100 ₽ (после скидки).</li>
+        <li>Шлем: +50 ₽ к брони.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="booking">
+      <h2 class="section-title">Бронирование</h2>
+
+      <form class="form" action="#" method="post">
+
+        <div class="field">
+          <label for="client-name">Имя</label>
+          <input class="input" type="text" id="client-name" name="clientName" minlength="2" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input class="input" type="tel" id="phone" name="phone" pattern="\+?[0-9]{10,12}" placeholder="+79001234567"
+            title="Только цифры, в начале можно поставить +. Всего от 10 до 12 цифр" required>
+        </div>
+
+        <div class="field">
+          <label for="bike-type">Тип велосипеда</label>
+          <select class="input" id="bike-type" name="bikeType" required>
+            <option value="">Выберите тип</option>
+            <option value="городской">Городской</option>
+            <option value="горный">Горный</option>
+            <option value="детский">Детский</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="hours">Количество часов</label>
+          <input class="input" type="number" id="hours" name="hours" min="1" max="8" step="1" placeholder="от 1 до 8"
+            required>
+        </div>
+
+        <fieldset class="day-group">
+          <legend>День</legend>
+          <div class="radio-row">
+            <input type="radio" id="day-weekday" name="day" value="weekday" required>
+            <label for="day-weekday">Будни</label>
+          </div>
+          <div class="radio-row">
+            <input type="radio" id="day-weekend" name="day" value="weekend" required>
+            <label for="day-weekend">Выходной</label>
+          </div>
+        </fieldset>
+
+        <div class="radio-row">
+          <input type="checkbox" id="helmet" name="helmet" value="yes">
+          <label for="helmet">Нужен шлем (+50 ₽)</label>
+        </div>
+
+        <div class="field">
+          <label for="comment">Комментарий (необязательно)</label>
+          <textarea class="input" id="comment" name="comment" rows="4"></textarea>
+        </div>
+
+        <button class="button" type="submit">Отправить заявку</button>
+
+      </form>
+    </section>
+
+
+
+    <section class="section" id="api">
+      <h2 class="section-title">Маршруты API</h2>
+
+      <table class="api-table">
+        <thead>
+          <tr>
+            <th scope="col">Метод</th>
+            <th scope="col">Адрес</th>
+            <th scope="col">Что делает</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GET</td>
+            <td><code>/</code></td>
+            <td>Открывает главную страницу</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/bikes</code></td>
+            <td>Возвращает список велосипедов. Пример фильтра: <code>?type=mountain</code></td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/bikes/:id</code></td>
+            <td>Возвращает велосипед по номеру</td>
+          </tr>
+          <tr>
+            <td>POST</td>
+            <td><code>/rentals</code></td>
+            <td>Создаёт заявку на прокат</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/rentals</code></td>
+            <td>Возвращает список сохранённых заявок</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <address class="footer-address">Муринский парк, главный вход</address>
+    <p>Телефон: +7 (999) 854-88-08</p>
+    <p>Работаем каждый день с 9:00 до 21:00</p>
+  </footer>
+
+</body>
+
+</html>
