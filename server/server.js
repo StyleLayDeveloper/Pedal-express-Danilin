@@ -10,6 +10,10 @@ const server = express();
 const port = Number(process.env.PORT);
 const publicDir = path.join(__dirname, "public");
 
+server.use((request, response, next) => {
+  console.log(`${request.method} ${request.originalUrl}`);
+  next();
+});
 server.use(express.json());
 server.use(express.static(publicDir, { index: false }));
 
@@ -70,6 +74,20 @@ server.post("/rentals", (request, response) => {
   saveRentals(rentals);
 
   return response.status(201).json(rental);
+});
+
+server.use((request, response) => {
+  response.status(404).json({ message: "Маршрут не найден" });
+});
+
+server.use((error, request, response, next) => {
+  console.error(error);
+
+  if (response.headersSent) {
+    return next(error);
+  }
+
+  return response.status(500).json({ message: "Ошибка сервера" });
 });
 
 server.listen(port, () => {
